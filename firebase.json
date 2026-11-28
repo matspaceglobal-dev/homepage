@@ -1,0 +1,30 @@
+{
+  "hosting": {
+    "site": "matspace-homepage",
+    "public": ".",
+    "ignore": [
+      "firebase.json",
+      ".firebaserc",
+      "**/.*",
+      "**/node_modules/**",
+      "_intake-fn/**",
+      "functions/**",
+      "api/**",
+      "**/*.zip",
+      "supabase-setup.sql"
+    ],
+    "rewrites": [
+      { "source": "/api/portone-verify", "function": { "functionId": "portoneVerify", "region": "asia-northeast3" } }
+    ],
+    "headers": [
+      { "source": "/api/**", "headers": [{ "key": "Cache-Control", "value": "no-store" }] }
+    ]
+  },
+  "functions": [
+    {
+      "source": "functions",
+      "codebase": "homepage",
+      "ignore": ["node_modules", ".git", "*.log"]
+    }
+  ]
+}
