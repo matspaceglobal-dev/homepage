@@ -8,9 +8,10 @@ window.MatPay = (function () {
     ORDER_NAME: "기질 분석 리포트",
     AMOUNT: 14900,
     VERIFY_URL: "/api/portone-verify",
-    // ▸ true: 결제창 없이 접수만 테스트 (서버의 INTAKE_TEST_MODE=1 일 때만 동작)
-    // ▸ 실결제로 바꿀 때는 false 로 바꾸고, Vercel 의 INTAKE_TEST_MODE 도 삭제하세요.
-    TEST_SKIP_PAYMENT: true
+    // ▸ true: "결제하기"를 누르는 순간 접수 정보를 먼저 만세력 접수 목록에 저장한 뒤 결제창을 엽니다 (테스트 단계).
+    //   (서버의 INTAKE_TEST_MODE=1 일 때만 동작)
+    // ▸ 실결제로 바꿀 때는 false 로 바꾸고 Vercel 의 INTAKE_TEST_MODE 도 삭제하세요. → 결제 완료가 확인된 뒤에만 접수됩니다.
+    SEND_ON_CLICK: true
   };
 
   function newPaymentId() {
@@ -55,18 +56,22 @@ window.MatPay = (function () {
     return data;
   }
 
-  // 테스트 접수 (결제 없이)
-  async function submitTest(order) {
+  function newOrderId() {
+    return "ord-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 10);
+  }
+
+  // 테스트 단계: 결제하기 버튼 시점에 접수 정보 저장 (같은 orderId 로 다시 보내면 중복 생성 없이 갱신)
+  async function saveOrder(orderId, order) {
     const r = await fetch(CONFIG.VERIFY_URL, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ testMode: true, order: order })
+      body: JSON.stringify({ testMode: true, orderId: orderId, order: order })
     });
     let data = {};
     try { data = await r.json(); } catch (e) {}
-    if (!r.ok || !data.ok) throw new Error(data.error || "테스트 접수에 실패했어요.");
+    if (!r.ok || !data.ok) throw new Error(data.error || "접수 정보를 저장하지 못했어요.");
     return data;
   }
 
-  return { CONFIG: CONFIG, pay: pay, verify: verify, submitTest: submitTest };
+  return { CONFIG: CONFIG, pay: pay, verify: verify, saveOrder: saveOrder, newOrderId: newOrderId };
 })();

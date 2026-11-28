@@ -53,21 +53,21 @@ module.exports = async function handler(req, res) {
     try { body = JSON.parse(body); } catch (e) { body = {}; }
   }
 
-  // ── 테스트 접수 (결제 없이) ──
-  // 서버 환경변수 INTAKE_TEST_MODE=1 일 때만 동작하고, 이름이 "테스트"로 시작하는 신청만 받습니다.
-  // 실결제로 바꿀 때는 이 환경변수를 지우면 이 경로가 완전히 닫힙니다.
+  // ── 테스트 단계: "결제하기" 버튼을 누르는 시점에 접수 정보를 먼저 저장 ──
+  // 서버 환경변수 INTAKE_TEST_MODE=1 일 때만 동작합니다. 실결제로 바꿀 때는 이 환경변수를 지우면 이 경로가 완전히 닫히고,
+  // 그 뒤에는 결제 완료가 확인된 경우에만 접수됩니다.
   if (body && body.testMode === true) {
     const o = body.order && typeof body.order === "object" ? body.order : null;
     if (process.env.INTAKE_TEST_MODE !== "1") {
-      return send(res, 403, { ok: false, error: "테스트 접수가 꺼져 있습니다." });
+      return send(res, 403, { ok: false, error: "결제 전 접수 저장이 꺼져 있습니다." });
     }
-    if (!o || typeof o.name !== "string" || o.name.trim().indexOf("테스트") !== 0) {
-      return send(res, 400, { ok: false, error: "테스트 접수는 이름이 '테스트'로 시작해야 합니다. (예: 테스트연결)" });
+    const orderId = body.orderId;
+    if (!o || typeof orderId !== "string" || !/^[A-Za-z0-9_-]{8,64}$/.test(orderId)) {
+      return send(res, 400, { ok: false, error: "접수 정보가 올바르지 않습니다." });
     }
-    const testId = "test-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 10);
-    const out = await sendToIntake(testId, EXPECTED_AMOUNT, o, false);
+    const out = await sendToIntake(orderId, EXPECTED_AMOUNT, o, false);
     if (!out.ok) return send(res, out.status, out.body);
-    return send(res, 200, { ok: true, test: true, paymentId: testId, status: "TEST", amount: 0, orderName: EXPECTED_ORDER_NAME, paidAt: null, intake: out.intake });
+    return send(res, 200, { ok: true, test: true, orderId: orderId, intake: out.intake });
   }
 
   const secret = process.env.PORTONE_V2_SECRET;
