@@ -30,6 +30,9 @@
     .pt-tbl td { padding: 9px 0; font-weight: 700; word-break: break-all; }
     .pt-tbl tr + tr { border-top: 1px solid var(--gray-100); }
     .btn[disabled] { opacity: .55; cursor: wait; }
+    .pt-hint { font-size: 13px; color: var(--gray-600); margin: 0 0 16px; }
+    .pt-ferr { color: #c62828; font-size: 13px; font-weight: 700; margin: -6px 0 14px; }
+    .pt-bad { border-color: #c62828 !important; }
     .pt-sel { width: 100%; padding: 13px 14px; font-size: 16px; font-weight: 700; border: 2px solid var(--gray-100); border-radius: 16px; background: #fff; }
   </style>
 </head>
@@ -57,10 +60,11 @@
             </div>
             <label class="field"><span>생년월일 (반드시 양력)</span><input id="birth" type="date" min="1900-01-01" max="2100-12-31" /></label>
             <p class="pt-legend">태어난 시각 (24시간 표기 · 모르면 비워두세요)</p>
-            <div class="field-row" style="margin-bottom:16px">
+            <div class="field-row" style="margin-bottom:8px">
               <select id="hh" class="pt-sel"><option value="">시</option><option value="00">00시</option><option value="01">01시</option><option value="02">02시</option><option value="03">03시</option><option value="04">04시</option><option value="05">05시</option><option value="06">06시</option><option value="07">07시</option><option value="08">08시</option><option value="09">09시</option><option value="10">10시</option><option value="11">11시</option><option value="12">12시</option><option value="13">13시</option><option value="14">14시</option><option value="15">15시</option><option value="16">16시</option><option value="17">17시</option><option value="18">18시</option><option value="19">19시</option><option value="20">20시</option><option value="21">21시</option><option value="22">22시</option><option value="23">23시</option></select>
               <select id="mm" class="pt-sel"><option value="">분</option><option value="00">00분</option><option value="01">01분</option><option value="02">02분</option><option value="03">03분</option><option value="04">04분</option><option value="05">05분</option><option value="06">06분</option><option value="07">07분</option><option value="08">08분</option><option value="09">09분</option><option value="10">10분</option><option value="11">11분</option><option value="12">12분</option><option value="13">13분</option><option value="14">14분</option><option value="15">15분</option><option value="16">16분</option><option value="17">17분</option><option value="18">18분</option><option value="19">19분</option><option value="20">20분</option><option value="21">21분</option><option value="22">22분</option><option value="23">23분</option><option value="24">24분</option><option value="25">25분</option><option value="26">26분</option><option value="27">27분</option><option value="28">28분</option><option value="29">29분</option><option value="30">30분</option><option value="31">31분</option><option value="32">32분</option><option value="33">33분</option><option value="34">34분</option><option value="35">35분</option><option value="36">36분</option><option value="37">37분</option><option value="38">38분</option><option value="39">39분</option><option value="40">40분</option><option value="41">41분</option><option value="42">42분</option><option value="43">43분</option><option value="44">44분</option><option value="45">45분</option><option value="46">46분</option><option value="47">47분</option><option value="48">48분</option><option value="49">49분</option><option value="50">50분</option><option value="51">51분</option><option value="52">52분</option><option value="53">53분</option><option value="54">54분</option><option value="55">55분</option><option value="56">56분</option><option value="57">57분</option><option value="58">58분</option><option value="59">59분</option></select>
             </div>
+            <p class="pt-hint">태어난 시각이 정확할수록 결과가 정확해져요.</p>
             <p class="pt-legend">태어난 곳</p>
             <div class="pt-choice" style="margin-bottom:12px">
               <label><input type="radio" name="place" value="한국" checked /> 한국</label>
@@ -68,8 +72,10 @@
             </div>
             <label class="field" id="cityWrap" hidden><span>출생 도시 (나라와 도시, 예: 미국 뉴욕)</span><input id="city" type="text" maxlength="60" /></label>
             <label class="field"><span>신청자 이름 (아이 리포트라면 보호자 성함)</span><input id="applicant" type="text" autocomplete="name" maxlength="40" /></label>
-            <label class="field"><span>리포트를 받을 이메일</span><input id="email" type="email" autocomplete="email" maxlength="100" /></label>
-            <label class="field"><span>휴대폰 번호 (결제사 필수 입력 · 예: 01012345678)</span><input id="phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="13" /></label>
+            <label class="field"><span>리포트를 받을 이메일</span><input id="email" type="email" autocomplete="email" maxlength="100" placeholder="name@example.com" /></label>
+            <p class="pt-ferr" id="emailErr" hidden></p>
+            <label class="field"><span>휴대폰 번호 (결제사 필수 입력)</span><input id="phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="13" placeholder="010-1234-5678" /></label>
+            <p class="pt-ferr" id="phoneErr" hidden></p>
             <p class="pt-legend">리포트 언어</p>
             <div class="pt-choice" style="margin-bottom:6px">
               <label><input type="radio" name="lang" value="한글" checked /> 한글</label>
@@ -135,6 +141,19 @@
         langs: (document.querySelector('input[name="lang"]:checked') || {}).value || ""
       };
     }
+    const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/;
+    function clearFieldErr(id) { const m = $("#" + id + "Err"); if (m) { m.hidden = true; m.textContent = ""; } $("#" + id).classList.remove("pt-bad"); }
+    function fieldErr(id, msg) {
+      const m = $("#" + id + "Err"); m.textContent = msg; m.hidden = false;
+      $("#" + id).classList.add("pt-bad"); $("#" + id).focus();
+      return msg;
+    }
+    function formatPhone(v) {
+      const d = v.replace(/[^0-9]/g, "").slice(0, 11);
+      if (d.length < 4) return d;
+      if (d.length < 8) return d.slice(0, 3) + "-" + d.slice(3);
+      return d.slice(0, 3) + "-" + d.slice(3, 7) + "-" + d.slice(7);
+    }
     function validate(f) {
       if (!f.name) return "이름을 입력해 주세요.";
       if (!f.gender) return "성별을 선택해 주세요.";
@@ -142,8 +161,8 @@
       if (!!$("#hh").value !== !!$("#mm").value) return "태어난 시각은 시와 분을 모두 고르거나 둘 다 비워 주세요.";
       if (f.place === "해외" && !f.city) return "해외에서 태어났다면 나라와 도시를 입력해 주세요.";
       if (!f.applicant) return "신청자 이름을 입력해 주세요.";
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email)) return "이메일 주소를 확인해 주세요.";
-      if (!/^01[0-9][0-9]{7,8}$/.test(f.phone)) return "휴대폰 번호를 확인해 주세요. (예: 01012345678)";
+      if (!EMAIL_RE.test(f.email)) return fieldErr("email", "이메일 형식이 올바르지 않아요. 예: name@example.com");
+      if (!/^010[0-9]{8}$/.test(f.phone)) return fieldErr("phone", "휴대폰 번호는 010-1234-5678 형식으로 입력해 주세요.");
       if (!f.langs) return "리포트 언어를 선택해 주세요.";
       if (!$("#agree1").checked || !$("#agree2").checked) return "두 가지 동의 항목에 모두 체크해 주세요.";
       return "";
@@ -182,8 +201,10 @@
 
     document.querySelectorAll('input[name="place"]').forEach(r => r.addEventListener("change", () => { $("#cityWrap").hidden = (document.querySelector('input[name="place"]:checked').value !== "해외"); }));
 
+    $("#phone").addEventListener("input", () => { const el = $("#phone"); el.value = formatPhone(el.value); clearFieldErr("phone"); });
+    $("#email").addEventListener("input", () => clearFieldErr("email"));
     $("#form").addEventListener("submit", async e => {
-      e.preventDefault(); err("");
+      e.preventDefault(); err(""); clearFieldErr("email"); clearFieldErr("phone");
       const f = read(), m = validate(f);
       if (m) return err(m);
       const btn = $("#payBtn"); btn.disabled = true; btn.textContent = "결제창을 여는 중…";
