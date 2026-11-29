@@ -1,6 +1,6 @@
 /* 포트원 V2 결제 (KG이니시스) — 재사용용 결제 모듈
    ▸ 실결제로 바꿀 때는 아래 CONFIG 두 줄(STORE_ID, CHANNEL_KEY)만 실연동 값으로 교체하세요.
-   ▸ 시크릿(PORTONE_V2_SECRET)은 이 파일에 없습니다. Vercel 환경변수에만 있어요. */
+   ▸ 시크릿(PORTONE_V2_SECRET)은 이 파일에 없습니다. Firebase 시크릿(Secret Manager)에만 있어요. */
 window.MatPay = (function () {
   const CONFIG = {
     STORE_ID: "store-1c3884ea-ecca-4af3-9740-d684e2efd896",
@@ -10,7 +10,7 @@ window.MatPay = (function () {
     VERIFY_URL: "/api/portone-verify",
     // ▸ true: "결제하기"를 누르는 순간 접수 정보를 먼저 만세력 접수 목록에 저장한 뒤 결제창을 엽니다 (테스트 단계).
     //   (서버의 INTAKE_TEST_MODE=1 일 때만 동작)
-    // ▸ 실결제로 바꿀 때는 false 로 바꾸고 Vercel 의 INTAKE_TEST_MODE 도 삭제하세요. → 결제 완료가 확인된 뒤에만 접수됩니다.
+    // ▸ 실결제로 바꿀 때는 false 로 바꾸고 functions/index.js 의 INTAKE_TEST_MODE 값을 "0" 으로 바꿔 재배포하세요. → 결제 완료가 확인된 뒤에만 접수됩니다.
     SEND_ON_CLICK: true
   };
 

@@ -65,7 +65,7 @@
     mailOrderNo: "제2026-서울영등포-2451호",
     address: "서울특별시 영등포구 선유서로21길 14 2층 201-640호",
     phone: "1588-3008 (고객번호 1493-4472)",
-    hosting: "Vercel Inc.",
+    hosting: "Google LLC (Firebase Hosting)",
     en: {
       name: "Mat Space Co., Ltd.",
       ceo: "Dohee Kim",
