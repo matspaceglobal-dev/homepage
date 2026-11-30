@@ -13,7 +13,7 @@ window.MATSPACE_CONFIG = {
   // 3) 링크
   appStoreUrl: "https://apps.apple.com/kr/app/%EC%82%AC%EC%A3%BC%EC%9D%BC%EA%B8%B0-%EA%B8%B0%EB%A1%9D%ED%95%A0%EC%88%98%EB%A1%9D-%EC%A0%95%ED%99%95%ED%95%B4%EC%A7%80%EB%8A%94-%EC%9A%B4%EC%84%B8/id6800301249",
   instagramUrl: "https://www.instagram.com/matspace.official/",
-  email: "matspaceglobal@gmail.com",
+  email: "contact@matspaceglobal.com",
 
   // 4) 서비스 메뉴 (서비스 ▾ 아래 목록) · name = 한국어, nameEn = 영어
   //    새 서비스 페이지를 만들면 여기에 한 줄 추가하면 메뉴에 자동으로 나타나요.
