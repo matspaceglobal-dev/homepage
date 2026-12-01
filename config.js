@@ -19,6 +19,8 @@ window.MATSPACE_CONFIG = {
   //    새 서비스 페이지를 만들면 여기에 한 줄 추가하면 메뉴에 자동으로 나타나요.
   services: [
     { name: "사주일기", nameEn: "Saju Diary", path: "service/saju-diary/" },
-    { name: "기질 리포트", nameEn: "Temperament Report", path: "report/" }
+    { name: "기질 리포트", nameEn: "Temperament Report", path: "report/" },
+    // 짝꿍사주 (지금은 숨김 상태): 공개하려면 아래 줄 맨 앞의 // 를 지우세요.
+    // { name: "짝꿍사주", nameEn: "Jjakgung Saju", path: "service/jjakgung/" }
   ]
 };
