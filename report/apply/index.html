@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>기질 분석 리포트 신청 | 맛스페이스 Mat Space</title>
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <meta name="theme-color" content="#151515" />
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="../../style.css" />
+  <style>
+    .pt { padding: 56px 0 110px; }
+    .pt-card { max-width: 560px; margin: 0 auto; background: var(--gray-50); border-radius: var(--radius-lg); padding: 36px 30px; }
+    .pt-banner { background: #fff4cc; border-radius: 14px; padding: 12px 16px; font-size: 14px; font-weight: 700; margin: 0 0 22px; }
+    .pt-card h2 { margin: 0 0 6px; font-size: 24px; font-weight: 800; letter-spacing: -.02em; }
+    .pt-sub { color: var(--gray-600); font-size: 15px; margin: 0 0 22px; }
+    .pt-choice { display: flex; gap: 8px; flex-wrap: wrap; }
+    .pt-choice label { display: inline-flex; align-items: center; gap: 6px; background: #fff; border: 2px solid var(--gray-100); border-radius: 999px; padding: 9px 16px; font-weight: 700; cursor: pointer; }
+    .pt-choice input { margin: 0; }
+    .pt-legend { font-size: 14px; font-weight: 800; margin: 0 0 6px; }
+    .pt-consent { background: #fff; border-radius: 16px; padding: 16px 18px; margin: 22px 0 14px; font-size: 13px; line-height: 1.65; color: var(--gray-600); }
+    .pt-consent b { color: var(--ink); }
+    .pt-check { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; font-weight: 700; line-height: 1.5; margin: 0 0 10px; cursor: pointer; }
+    .pt-check input { margin-top: 3px; }
+    .pt-err { color: #c62828; font-size: 14px; font-weight: 700; min-height: 20px; margin: 10px 0 4px; }
+    .pt-links a { text-decoration: underline; }
+    .pt-ok h2 { margin-bottom: 14px; }
+    .pt-tbl { width: 100%; border-collapse: collapse; font-size: 15px; }
+    .pt-tbl th { text-align: left; width: 34%; color: var(--gray-600); font-weight: 700; padding: 9px 0; vertical-align: top; }
+    .pt-tbl td { padding: 9px 0; font-weight: 700; word-break: break-all; }
+    .pt-tbl tr + tr { border-top: 1px solid var(--gray-100); }
+    .btn[disabled] { opacity: .55; cursor: not-allowed; }
+    .pt-need { font-size: 13px; color: var(--gray-600); text-align: center; margin: 10px 0 0; line-height: 1.5; }
+    .pt-hint { font-size: 13px; color: var(--gray-600); margin: 0 0 16px; }
+    .pt-ferr { color: #c62828; font-size: 13px; font-weight: 700; margin: -6px 0 14px; }
+    .pt-bad { border-color: #c62828 !important; }
+    .pt-info { background: #fff; border-radius: 16px; padding: 18px 20px; margin: 0 0 22px; font-size: 14px; line-height: 1.7; }
+    .pt-info p { margin: 0 0 10px; }
+    .pt-info ul { margin: 0; padding-left: 18px; }
+    .pt-info li { margin: 0 0 6px; }
+    .pt-acct { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; background: #fff4cc; border-radius: 14px; padding: 12px 14px; margin: 8px 0 0; font-weight: 800; }
+    .pt-copy { border: 0; background: var(--ink); color: #fff; border-radius: 999px; padding: 8px 16px; font-weight: 800; font-size: 13px; cursor: pointer; }
+    .pt-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+    .pt-modal { position: fixed; inset: 0; background: rgba(0,0,0,.55); display: flex; align-items: center; justify-content: center; padding: 20px; z-index: 1000; }
+    .pt-modal[hidden] { display: none; }
+    .pt-pop { background: #fff; border-radius: 22px; padding: 28px 24px; max-width: 440px; width: 100%; max-height: 90vh; overflow: auto; }
+    .pt-pop h2 { margin: 0 0 8px; font-size: 22px; font-weight: 800; }
+    .pt-pop p { margin: 0 0 12px; font-size: 14px; line-height: 1.65; }
+    .pt-warn { background: #fff4cc; border-radius: 12px; padding: 10px 14px; font-weight: 700; }
+    .pt-sel { width: 100%; padding: 13px 14px; font-size: 16px; font-weight: 700; border: 2px solid var(--gray-100); border-radius: 16px; background: #fff; }
+  </style>
+</head>
+<body data-root="../../" data-page="report-apply">
+  <div id="site-header"></div>
+  <main>
+    <section class="pt">
+      <div class="container">
+        <div class="pt-card" id="formCard">
+          <h2>기질 분석 리포트 신청</h2>
+          <div class="pt-info">
+            <p>기질 분석 리포트는 생년월일과 태어난 시각으로 타고난 기질을 분석해 드리는 리포트예요.</p>
+            <ul>
+              <li><b>가격</b>: 14,900원 (부가세 포함)</li>
+              <li><b>결제 안내</b>: 무통장 입금<div class="pt-acct"><span>기업은행 540-057767-04-010<br />예금주 맛스페이스(주)</span><button type="button" class="pt-copy" data-copy>계좌번호 복사</button></div></li>
+              <li><b>받아보시는 방법</b>: 입금 확인 후 영업일 기준 3일 이내에 입력하신 이메일로 PDF 리포트를 보내드려요.</li>
+              <li><b>문의</b>: <a href="mailto:contact@matspaceglobal.com" style="text-decoration:underline">contact@matspaceglobal.com</a></li>
+            </ul>
+          </div>
+          <p class="pt-sub">태어난 시각이 정확할수록 결과가 정확해져요. 아래 질문에 차례대로 답해주세요.</p>
+
+          <form id="form" novalidate>
+            <p class="pt-legend">리포트 대상</p>
+            <div class="pt-choice" style="margin-bottom:16px">
+              <label><input type="radio" name="who" value="본인 (성인)" checked /> 본인 (성인)</label>
+              <label><input type="radio" name="who" value="우리 아이 (만 19세 이하)" /> 우리 아이 (만 19세 이하)</label>
+            </div>
+            <label class="field"><span>이름 (리포트 대상자, 실명)</span><input id="name" type="text" maxlength="40" /></label>
+            <p class="pt-legend">성별</p>
+            <div class="pt-choice" style="margin-bottom:16px">
+              <label><input type="radio" name="gender" value="남" /> 남</label>
+              <label><input type="radio" name="gender" value="여" /> 여</label>
+            </div>
+            <label class="field"><span>생년월일 (반드시 양력)</span><input id="birth" type="date" min="1900-01-01" max="2100-12-31" /></label>
+            <p class="pt-legend">태어난 시각 (24시간 표기 · 모르면 비워두세요)</p>
+            <div class="field-row" style="margin-bottom:8px">
+              <select id="hh" class="pt-sel"><option value="">시</option><option value="00">00시</option><option value="01">01시</option><option value="02">02시</option><option value="03">03시</option><option value="04">04시</option><option value="05">05시</option><option value="06">06시</option><option value="07">07시</option><option value="08">08시</option><option value="09">09시</option><option value="10">10시</option><option value="11">11시</option><option value="12">12시</option><option value="13">13시</option><option value="14">14시</option><option value="15">15시</option><option value="16">16시</option><option value="17">17시</option><option value="18">18시</option><option value="19">19시</option><option value="20">20시</option><option value="21">21시</option><option value="22">22시</option><option value="23">23시</option></select>
+              <select id="mm" class="pt-sel"><option value="">분</option><option value="00">00분</option><option value="01">01분</option><option value="02">02분</option><option value="03">03분</option><option value="04">04분</option><option value="05">05분</option><option value="06">06분</option><option value="07">07분</option><option value="08">08분</option><option value="09">09분</option><option value="10">10분</option><option value="11">11분</option><option value="12">12분</option><option value="13">13분</option><option value="14">14분</option><option value="15">15분</option><option value="16">16분</option><option value="17">17분</option><option value="18">18분</option><option value="19">19분</option><option value="20">20분</option><option value="21">21분</option><option value="22">22분</option><option value="23">23분</option><option value="24">24분</option><option value="25">25분</option><option value="26">26분</option><option value="27">27분</option><option value="28">28분</option><option value="29">29분</option><option value="30">30분</option><option value="31">31분</option><option value="32">32분</option><option value="33">33분</option><option value="34">34분</option><option value="35">35분</option><option value="36">36분</option><option value="37">37분</option><option value="38">38분</option><option value="39">39분</option><option value="40">40분</option><option value="41">41분</option><option value="42">42분</option><option value="43">43분</option><option value="44">44분</option><option value="45">45분</option><option value="46">46분</option><option value="47">47분</option><option value="48">48분</option><option value="49">49분</option><option value="50">50분</option><option value="51">51분</option><option value="52">52분</option><option value="53">53분</option><option value="54">54분</option><option value="55">55분</option><option value="56">56분</option><option value="57">57분</option><option value="58">58분</option><option value="59">59분</option></select>
+            </div>
+            <p class="pt-hint">태어난 시각이 정확할수록 결과가 정확해져요.</p>
+            <p class="pt-legend">태어난 곳</p>
+            <div class="pt-choice" style="margin-bottom:12px">
+              <label><input type="radio" name="place" value="한국" checked /> 한국</label>
+              <label><input type="radio" name="place" value="해외" /> 해외</label>
+            </div>
+            <label class="field" id="cityWrap" hidden><span>출생 도시 (나라와 도시, 예: 미국 뉴욕)</span><input id="city" type="text" maxlength="60" /></label>
+            <label class="field"><span>신청자 이름 (아이 리포트라면 보호자 성함)</span><input id="applicant" type="text" autocomplete="name" maxlength="40" /></label>
+            <label class="field"><span>리포트를 받을 이메일</span><input id="email" type="email" autocomplete="email" maxlength="100" placeholder="name@example.com" /></label>
+            <p class="pt-ferr" id="emailErr" hidden></p>
+            <label class="field"><span>휴대폰 번호 (입금 확인 문의용)</span><input id="phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="13" placeholder="010-1234-5678" /></label>
+            <p class="pt-ferr" id="phoneErr" hidden></p>
+            <p class="pt-legend">리포트 언어</p>
+            <div class="pt-choice" style="margin-bottom:6px">
+              <label><input type="radio" name="lang" value="한글" checked /> 한글</label>
+              <label><input type="radio" name="lang" value="영어" /> 영어 (English)</label>
+            </div>
+
+            <div class="pt-consent">
+              <b>개인정보 수집·이용 안내</b><br />
+              1. 수집 항목: 리포트 대상자 이름, 성별, 생년월일, 태어난 시각, 태어난 곳, 신청자 이름, 이메일, 휴대폰 번호, 입금 정보(입금자명)<br />
+              2. 수집 목적: 기질 분석 리포트 생성 및 이메일 발송, 입금 확인, 재발송 및 문의 응대<br />
+              3. 보유 및 이용 기간: 리포트 발송일로부터 1년 후 지체 없이 파기. 단, 전자상거래법 등 관계 법령에 따라 보존이 필요한 거래 기록은 해당 법령이 정한 기간(최대 5년) 보관 후 파기합니다.<br />
+              ※ 동의하지 않을 권리가 있으며, 동의하지 않으면 신청이 제한됩니다.
+              <span class="pt-links"><br />전문: <a href="../../legal/privacy/report/" target="_blank" rel="noopener">개인정보처리방침</a> · <a href="../../legal/terms/report/" target="_blank" rel="noopener">기질 분석 리포트 이용 특약</a></span>
+            </div>
+            <div class="pt-consent">
+              <b>환불 안내</b><br />
+              입금 후 리포트 발송 전에는 신청 취소 및 전액 환불이 가능합니다. 리포트를 이메일로 발송한 이후에는 개별 제작되는 디지털 콘텐츠라 「전자상거래 등에서의 소비자보호에 관한 법률」에 따라 청약철회가 제한되며 환불이 불가합니다. 다만 발송 기한을 넘긴 경우, 파일 오류로 열람이 불가한 경우, 중복 결제된 경우에는 재발송 또는 환불해 드립니다.
+            </div>
+            <label class="pt-check"><input id="agree1" type="checkbox" /> 개인정보 수집·이용에 동의하며, 본인이 대상 아동의 보호자임을 확인합니다. (아이 리포트인 경우)</label>
+            <label class="pt-check"><input id="agree2" type="checkbox" /> 위 환불 규정(리포트 이메일 발송 이후 환불 불가)을 확인했으며 동의합니다.</label>
+
+            <p class="pt-err" id="err" role="alert"></p>
+            <div class="pt-hp" aria-hidden="true"><label>홈페이지<input id="hp" type="text" tabindex="-1" autocomplete="off" /></label></div>
+            <button class="btn btn-yellow" id="payBtn" type="submit" style="width:100%" disabled>신청하기</button>
+            <p class="pt-need" id="need"></p>
+          </form>
+        </div>
+
+        <div class="pt-modal" id="okModal" hidden role="dialog" aria-modal="true" aria-labelledby="okTitle">
+          <div class="pt-pop">
+            <h2 id="okTitle">신청이 정상 접수되었어요</h2>
+            <p>접수 번호: <b id="okId"></b><br />아래 계좌로 <b>14,900원</b>을 입금해 주세요. 입금하신 이름은 신청자 이름과 같게 해주세요.</p>
+            <div class="pt-acct"><span>기업은행 540-057767-04-010<br />예금주 맛스페이스(주)</span><button type="button" class="pt-copy" data-copy>계좌번호 복사</button></div>
+            <p class="pt-warn" style="margin-top:14px">입금이 확인되지 않으면 리포트 발송이 늦어질 수 있어요.</p>
+            <button type="button" class="btn btn-dark" id="okClose" style="width:100%">닫기</button>
+          </div>
+        </div>
+      </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="../../config.js"></script>
+  <script src="../../layout.js"></script>
+  <script>
+  (function () {
+    const $ = s => document.querySelector(s);
+    const KEY = "mat_apply_form";
+    const err = m => { $("#err").textContent = m || ""; };
+    let paidId = "";
+    const orderId = "bank-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 10);
+    const ACCT = "540-057767-04-010";
+
+    function read() {
+      return {
+        who: (document.querySelector('input[name="who"]:checked') || {}).value || "",
+        name: $("#name").value.trim(),
+        gender: (document.querySelector('input[name="gender"]:checked') || {}).value || "",
+        birth: $("#birth").value,
+        time: $("#hh").value && $("#mm").value ? $("#hh").value + ":" + $("#mm").value : "",
+        place: (document.querySelector('input[name="place"]:checked') || {}).value || "한국",
+        city: $("#city").value.trim(),
+        applicant: $("#applicant").value.trim(),
+        email: $("#email").value.trim(),
+        phone: $("#phone").value.replace(/[^0-9]/g, ""),
+        langs: (document.querySelector('input[name="lang"]:checked') || {}).value || ""
+      };
+    }
+    const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/;
+    function formatPhone(v) {
+      const d = v.replace(/[^0-9]/g, "").slice(0, 11);
+      if (d.length < 4) return d;
+      if (d.length < 8) return d.slice(0, 3) + "-" + d.slice(3);
+      return d.slice(0, 3) + "-" + d.slice(3, 7) + "-" + d.slice(7);
+    }
+
+    // ── 입력 검사: 칸마다 규칙 · 입력란 바로 아래에 안내 · 모두 맞아야 결제 버튼 활성화 ──
+    const LABELS = { name: "이름", birth: "생년월일", time: "태어난 시각", city: "출생 도시", applicant: "신청자 이름", email: "이메일", phone: "휴대폰 번호" };
+    const RULES = {
+      name: f => f.name ? "" : "이름을 입력해 주세요.",
+      birth: f => f.birth ? "" : "생년월일을 입력해 주세요.",
+      time: f => (!!$("#hh").value !== !!$("#mm").value) ? "태어난 시각은 시와 분을 모두 고르거나, 둘 다 비워 주세요." : "",
+      city: f => (f.place === "해외" && !f.city) ? "나라와 도시를 입력해 주세요. 예: 미국 뉴욕" : "",
+      applicant: f => f.applicant ? "" : "신청자 이름을 입력해 주세요.",
+      email: f => !f.email ? "이메일을 입력해 주세요." : (EMAIL_RE.test(f.email) ? "" : "이메일 형식이 올바르지 않아요. 예: name@example.com"),
+      phone: f => !f.phone ? "휴대폰 번호를 입력해 주세요." : (/^010[0-9]{8}$/.test(f.phone) ? "" : "휴대폰 번호는 010-1234-5678 형식으로 입력해 주세요.")
+    };
+    const touched = {};
+    let busy = false;
+    function errEl(id) {
+      let m = $("#" + id + "Err");
+      if (!m) {
+        m = document.createElement("p"); m.className = "pt-ferr"; m.id = id + "Err"; m.hidden = true;
+        const anchor = id === "time" ? document.querySelector(".pt-hint") : $("#" + id).closest("label");
+        anchor.parentNode.insertBefore(m, anchor.nextSibling);
+      }
+      return m;
+    }
+    function badTargets(id) { return id === "time" ? [$("#hh"), $("#mm")] : [$("#" + id)]; }
+    function missingList(f) {
+      const out = [];
+      if (!f.gender) out.push("성별");
+      Object.keys(RULES).forEach(id => { if (RULES[id](f)) out.push(LABELS[id]); });
+      if (!f.langs) out.push("리포트 언어");
+      if (!$("#agree1").checked || !$("#agree2").checked) out.push("동의 항목");
+      return out;
+    }
+    function refresh() {
+      const f = read();
+      Object.keys(RULES).forEach(id => {
+        const msg = touched[id] ? RULES[id](f) : "";
+        const m = errEl(id); m.textContent = msg; m.hidden = !msg;
+        badTargets(id).forEach(el => el.classList.toggle("pt-bad", !!msg));
+      });
+      const miss = missingList(f);
+      $("#need").textContent = (!busy && miss.length) ? "입력이 필요한 항목: " + miss.join(", ") : "";
+      $("#payBtn").disabled = busy || miss.length > 0;
+      return miss.length === 0;
+    }
+    // 만세력 접수 목록(intake)과 같은 항목으로 변환 (한국 출생은 도시 입력 없이 "서울")
+    function toOrder(f) {
+      const b = (f.birth || "").split("-"), t = (f.time || "").split(":");
+      const o = {
+        name: f.name, email: f.email,
+        sex: f.gender === "남" ? "M" : "F",
+        y: parseInt(b[0], 10), m: parseInt(b[1], 10), d: parseInt(b[2], 10),
+        unk: !f.time,
+        birthCity: f.place === "해외" ? f.city : "서울",
+        kind: /^본인/.test(f.who) ? "adult" : "kid",
+        lang: f.langs === "영어" ? "en" : "ko",
+        consent: true, payer: f.applicant
+      };
+      if (f.time) { o.h = parseInt(t[0], 10); o.mi = parseInt(t[1], 10); }
+      return o;
+    }
+    function showOk(id) {
+      $("#okId").textContent = id || "";
+      $("#okModal").hidden = false;
+    }
+    function copyAcct(btn) {
+      const done = () => { const t = btn.textContent; btn.textContent = "복사됐어요"; setTimeout(() => { btn.textContent = t; }, 1600); };
+      const fb = () => { const ta = document.createElement("textarea"); ta.value = ACCT; ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); done(); } catch (x) { btn.textContent = ACCT; } document.body.removeChild(ta); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(ACCT).then(done, fb); else fb();
+    }
+    document.querySelectorAll("[data-copy]").forEach(b => b.addEventListener("click", () => copyAcct(b)));
+    $("#okClose").addEventListener("click", () => { $("#okModal").hidden = true; });
+    async function submitBank(order) {
+      const r = await fetch("/api/portone-verify", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ bank: true, orderId: orderId, order: order, hp: $("#hp").value }) });
+      let d = {}; try { d = await r.json(); } catch (e) {}
+      if (!r.ok || !d.ok) throw new Error(d.error || "신청을 접수하지 못했어요. 잠시 후 다시 시도해 주세요.");
+      return d;
+    }
+
+    document.querySelectorAll('input[name="place"]').forEach(r => r.addEventListener("change", () => { $("#cityWrap").hidden = (document.querySelector('input[name="place"]:checked').value !== "해외"); }));
+
+    // 입력 중에도 바로 검사 (이메일·휴대폰은 첫 글자부터, 나머지는 칸을 벗어난 뒤부터 안내)
+    $("#phone").addEventListener("input", () => { const el = $("#phone"); el.value = formatPhone(el.value); touched.phone = true; });
+    $("#email").addEventListener("input", () => { touched.email = true; });
+    ["name", "birth", "city", "applicant"].forEach(id => $("#" + id).addEventListener("blur", () => { touched[id] = true; refresh(); }));
+    $("#mm").addEventListener("blur", () => { touched.time = true; refresh(); });
+    $("#hh").addEventListener("blur", () => { if ($("#mm").value) { touched.time = true; refresh(); } });
+    $("#hh").addEventListener("change", () => { if ($("#mm").value) touched.time = true; });
+    $("#mm").addEventListener("change", () => { touched.time = true; });
+    $("#form").addEventListener("input", () => { if (!busy) err(""); refresh(); });
+    $("#form").addEventListener("change", () => { if (!busy) err(""); refresh(); });
+    $("#form").addEventListener("submit", async e => {
+      e.preventDefault(); err("");
+      if (busy) return;
+      Object.keys(RULES).forEach(id => { touched[id] = true; });
+      if (!refresh()) return;
+      const f = read();
+      const btn = $("#payBtn"); busy = true; refresh(); btn.textContent = "접수 중…";
+      try {
+        const d = await submitBank(toOrder(f));
+        showOk(d.intake && d.intake.intakeId);
+        btn.textContent = "신청 완료";
+      } catch (x) {
+        err(x.message || "신청에 실패했어요.");
+        busy = false; btn.textContent = "신청하기"; refresh();
+      }
+    });
+
+    refresh();
+  })();
+  </script>
+</body>
+</html>

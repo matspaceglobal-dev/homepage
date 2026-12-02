@@ -80,6 +80,21 @@ async function handler(req, res) {
     return send(res, 200, { ok: true, test: true, orderId: orderId, intake: out.intake });
   }
 
+  // ── 무통장 입금 신청: 결제 없이 접수만 저장 (주문번호가 "bank-" 로 시작하면 입금 대기 건) ──
+  if (body && body.bank === true) {
+    const o = body.order && typeof body.order === "object" ? body.order : null;
+    const orderId = body.orderId;
+    if (typeof body.hp === "string" && body.hp.trim() !== "") {
+      return send(res, 200, { ok: true, intake: { intakeId: "-", duplicate: false } });
+    }
+    if (!o || typeof orderId !== "string" || !/^bank-[A-Za-z0-9_-]{4,59}$/.test(orderId)) {
+      return send(res, 400, { ok: false, error: "접수 정보가 올바르지 않습니다." });
+    }
+    const outB = await sendToIntake(orderId, EXPECTED_AMOUNT, o, false);
+    if (!outB.ok) return send(res, outB.status, outB.body);
+    return send(res, 200, { ok: true, bank: true, orderId: orderId, intake: outB.intake });
+  }
+
   const secret = PORTONE_V2_SECRET.value();
   if (!secret) {
     return send(res, 500, { ok: false, error: "서버 설정이 완료되지 않았습니다." });
