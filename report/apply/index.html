@@ -47,7 +47,7 @@
     .pt-pop h2 { margin: 0 0 8px; font-size: 22px; font-weight: 800; }
     .pt-pop p { margin: 0 0 12px; font-size: 14px; line-height: 1.65; }
     .pt-warn { background: #fff4cc; border-radius: 12px; padding: 10px 14px; font-weight: 700; }
-    .pt-sel { width: 100%; padding: 13px 14px; font-size: 16px; font-weight: 700; border: 2px solid var(--gray-100); border-radius: 16px; background: #fff; }
+    .pt-sel { min-width: 0; box-sizing: border-box; width: 100%; padding: 13px 12px; font-size: 16px; font-weight: 700; border: 2px solid var(--gray-100); border-radius: 16px; background: #fff; }
   </style>
 </head>
 <body data-root="../../" data-page="report-apply">
@@ -81,8 +81,8 @@
               <label><input type="radio" name="gender" value="여" /> 여</label>
             </div>
             <p class="pt-legend">생년월일 (반드시 양력)</p>
-            <div class="field-row" id="birthRow" style="margin-bottom:16px">
-              <input id="by" class="pt-sel" type="text" inputmode="numeric" maxlength="4" list="dlY" placeholder="년 (예: 2014)" autocomplete="off" />
+            <div class="field-row" id="birthRow" style="display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:8px;margin-bottom:16px">
+              <input id="by" class="pt-sel" type="text" inputmode="numeric" maxlength="4" list="dlY" placeholder="년 (2014)" autocomplete="off" />
               <input id="bm" class="pt-sel" type="text" inputmode="numeric" maxlength="2" list="dlM" placeholder="월" autocomplete="off" />
               <input id="bd" class="pt-sel" type="text" inputmode="numeric" maxlength="2" list="dlD" placeholder="일" autocomplete="off" />
             </div>
