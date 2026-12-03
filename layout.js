@@ -124,6 +124,7 @@
         ["호스팅 서비스 제공", "Hosting", C.hosting, C.hosting]
       ].filter(x => x[2]).map(x => `<span>${t(x[0], x[1])} ${t(x[2], x[3] || x[2])}</span>`).join("")}</p>
     </div>
+    <div class="container footer-ip">${t("짝꿍사주의 기획과 점수 산출 로직은 영업비밀로 관리되며, 한국특허정보원 영업비밀 원본증명서비스를 통해 원본 시점을 증명받았습니다(2026.12.03). 화면과 캐릭터는 저작권 등으로 보호됩니다. 무단 복제·모방·유사 서비스 출시 시 부정경쟁방지법, 저작권법 등에 따라 민·형사상 책임을 묻습니다.", "Jjakgung Saju's planning and score calculation logic are managed as trade secrets, and their original timestamp was certified through the Korea Institute of Patent Information's trade-secret original-certification service (2026.12.03). Screens and characters are protected by copyright and related laws. Unauthorized copying, imitation, or launching a similar service will result in civil and criminal liability under the Unfair Competition Prevention and Trade Secret Protection Act, the Copyright Act, and other laws.", "p")}</div>
     <div class="container footer-bottom">
       <p>© <span class="year"></span> Mat Space. All rights reserved.<br />
         ${t("이 사이트의 모든 콘텐츠에 대한 권리는 맛스페이스(Mat Space)에 있습니다.", "All rights to the content of this site belong to Mat Space.")}</p>
