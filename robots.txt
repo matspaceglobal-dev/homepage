@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /report/test/
+Disallow: /report/apply/
+Disallow: /api/
+
+Sitemap: https://www.matspaceglobal.com/sitemap.xml
